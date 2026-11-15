@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第22回 宿題の復習ゲーム｜taka さん</title>
+<style>
+:root{--navy:#2F3C7E;--coral:#F96167;--grey:#5F6580;--tint:#F2F4FB;--ok:#1E9E6A;--ng:#D64550;--gold:#F5B700}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tint);color:#222;font-family:"Hiragino Sans","Meiryo","Yu Gothic",sans-serif;line-height:1.6}
+.zh{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Heiti TC",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px}
+header h1{font-size:15px;margin:0;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.hb.on{background:#fff;color:var(--navy)}
+#toMain{background:var(--coral);border-color:var(--coral)}
+main{max-width:720px;margin:0 auto;padding:16px 14px 60px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(47,60,126,.08);margin-bottom:14px}
+.lead{color:var(--grey);font-size:14px;margin:4px 0 14px}
+.stage{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid transparent;background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;cursor:pointer;box-shadow:0 2px 10px rgba(47,60,126,.08);font:inherit;color:inherit}
+.stage:hover,.stage:focus-visible{border-color:var(--navy);outline:none}
+.stage .ico{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:700;flex:none}
+.stage:nth-of-type(even) .ico{background:var(--coral)}
+.stage b{display:block;font-size:17px;color:var(--navy)}
+.stage small{color:var(--grey)}
+.stage .st{margin-left:auto;font-size:20px;letter-spacing:2px;color:var(--gold);white-space:nowrap}
+.stage .st i{color:#D5D8E6;font-style:normal}
+.hud{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:700;color:var(--navy);font-size:14px}
+.bar{flex:1;height:10px;background:#DDE1F0;border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--coral);border-radius:999px;transition:width .3s}
+.combo{color:var(--coral);min-width:5.5em;text-align:right}
+.tag{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:2px 12px;margin-bottom:8px}
+.jp{font-size:17px;font-weight:700;margin:4px 0 10px}
+.stem{font-size:26px;font-weight:700;color:var(--navy);margin:6px 0 4px;line-height:2.3}
+.gap{display:inline-block;min-width:2.2em;border-bottom:3px solid var(--coral);margin:0 4px}
+ruby{ruby-position:over;margin:0 .06em}
+rt{font-size:.42em;color:var(--coral);font-weight:400;letter-spacing:0;font-family:"Microsoft JhengHei","PingFang TC",sans-serif}
+body.nozy rt{visibility:hidden}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opts.two{grid-template-columns:repeat(3,1fr)}
+.opt{border:2px solid #D5D8E6;background:#fff;border-radius:14px;padding:12px;font-size:21px;font-weight:700;color:var(--navy);cursor:pointer;line-height:2.1;font-family:inherit}
+.opt.small{font-size:18px}
+.opt:hover{border-color:var(--navy)}
+.opt.right{border-color:var(--ok);background:#E8F7F0}
+.opt.wrong{border-color:var(--ng);background:#FDECEE}
+.opt[aria-disabled=true]{cursor:pointer}
+.fb{border-radius:14px;padding:14px;margin-top:14px}
+.fb.ok{background:#E8F7F0}.fb.ng{background:#FDECEE}
+.fb strong{font-size:18px;display:block}
+.fb.ok strong{color:var(--ok)}.fb.ng strong{color:var(--ng)}
+.full{display:block;font-size:23px;font-weight:700;color:var(--navy);line-height:2.3;cursor:pointer;margin-top:4px}
+.full.playing,.opt.playing,.tile.playing{background:#FFF6D6}
+.ex{font-size:14px;color:#444;margin-top:6px}
+.spk{border:none;background:var(--navy);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;margin-top:6px}
+.btn{display:block;width:100%;border:none;background:var(--navy);color:#fff;border-radius:14px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;margin-top:14px;font-family:inherit}
+.btn.sub{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.coral{background:var(--coral)}
+.btn:disabled{opacity:.4;cursor:default}
+.line{min-height:74px;border:2px dashed #B9BFDA;border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#FAFBFF}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;min-height:64px}
+.tile{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:12px;padding:4px 12px;font-size:21px;font-weight:700;cursor:pointer;line-height:2.1;font-family:inherit}
+.tile.used{visibility:hidden}
+.hint{font-size:13px;color:var(--grey);margin-top:8px}
+.big{font-size:28px}
+.listen{width:96px;height:96px;border-radius:50%;border:none;background:var(--coral);color:#fff;font-size:38px;cursor:pointer;display:block;margin:10px auto;box-shadow:0 4px 14px rgba(249,97,103,.4)}
+.tip{background:#FFF6D6;border-radius:10px;padding:8px 12px;font-size:14px;margin-top:8px}
+.result{text-align:center}
+.stars{font-size:48px;color:var(--gold);letter-spacing:6px}.stars i{color:#D5D8E6;font-style:normal}
+.num{font-size:44px;font-weight:700;color:var(--navy)}.num small{font-size:20px;color:var(--grey)}
+.miss{text-align:left;margin-top:12px}.miss li{margin-bottom:10px}
+.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media (max-width:520px){.opts.two{grid-template-columns:1fr 1fr 1fr}.stem{font-size:22px}.full{font-size:20px}.opt{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.bar span{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <button class="hb" id="toMain">◀ メインに戻る</button>
+  <h1 id="ttl">第22回 宿題の復習ゲーム</h1>
+  <button class="hb on" id="tAuto" aria-pressed="true">🔊 自動</button>
+  <button class="hb on" id="tZy" aria-pressed="true">注音</button>
+</header>
+<main id="app"></main>
+
+<script>
+/* ===== データ：第22回（2026/10/07）宿題の復習 ===== */
+// 文 = [繁體字, 注音（漢字1文字ごとに空白区切り）, 日本語]
+const S={
+ bu:['我不吃香菜。','ㄨㄛˇ ㄅㄨˋ ㄔ ㄒㄧㄤ ㄘㄞˋ','私はパクチーを食べません。'],
+ mei:['今天我沒去上班。','ㄐㄧㄣ ㄊㄧㄢ ㄨㄛˇ ㄇㄟˊ ㄑㄩˋ ㄕㄤˋ ㄅㄢ','今日は出勤しませんでした。'],
+ buqu:['今天我不去上班。','ㄐㄧㄣ ㄊㄧㄢ ㄨㄛˇ ㄅㄨˊ ㄑㄩˋ ㄕㄤˋ ㄅㄢ','今日は出勤しません（行かないつもり）。'],
+ guo:['我沒去過美國。','ㄨㄛˇ ㄇㄟˊ ㄑㄩˋ ㄍㄨㄛˋ ㄇㄟˇ ㄍㄨㄛˊ','アメリカに行ったことがありません。'],
+ buguo:['我不去過美國。','ㄨㄛˇ ㄅㄨˊ ㄑㄩˋ ㄍㄨㄛˋ ㄇㄟˇ ㄍㄨㄛˊ',''],
+ meiqu:['我沒去美國。','ㄨㄛˇ ㄇㄟˊ ㄑㄩˋ ㄇㄟˇ ㄍㄨㄛˊ','アメリカに行きませんでした。'],
+ ba:['我把發票丟掉了。','ㄨㄛˇ ㄅㄚˇ ㄈㄚ ㄆㄧㄠˋ ㄉㄧㄡ ㄉㄧㄠˋ ˙ㄌㄜ','レシートを捨ててしまいました。'],
+ li:['我家離車站走路只要兩分鐘。','ㄨㄛˇ ㄐㄧㄚ ㄌㄧˊ ㄔㄜ ㄓㄢˋ ㄗㄡˇ ㄌㄨˋ ㄓˇ ㄧㄠˋ ㄌㄧㄤˇ ㄈㄣ ㄓㄨㄥ','家は駅から歩いて2分しかかかりません。'],
+ hui:['光是喝拉麵的湯就會胖。','ㄍㄨㄤ ㄕˋ ㄏㄜ ㄌㄚ ㄇㄧㄢˋ ˙ㄉㄜ ㄊㄤ ㄐㄧㄡˋ ㄏㄨㄟˋ ㄆㄤˋ','ラーメンのスープを飲むだけで太ります。'],
+ hua:['光是丟垃圾就花了六萬塊。','ㄍㄨㄤ ㄕˋ ㄉㄧㄡ ㄌㄜˋ ㄙㄜˋ ㄐㄧㄡˋ ㄏㄨㄚ ˙ㄌㄜ ㄌㄧㄡˋ ㄨㄢˋ ㄎㄨㄞˋ','ゴミを捨てるだけで6万円かかりました。'],
+ yin:['因為公司搬家了，所以最近比較忙。','ㄧㄣ ㄨㄟˋ ㄍㄨㄥ ㄙ ㄅㄢ ㄐㄧㄚ ˙ㄌㄜ ㄙㄨㄛˇ ㄧˇ ㄗㄨㄟˋ ㄐㄧㄣˋ ㄅㄧˇ ㄐㄧㄠˋ ㄇㄤˊ','会社が引っ越したので、最近はわりと忙しいです。'],
+ lou:['在同一層樓，從三零四搬到三零三了。','ㄗㄞˋ ㄊㄨㄥˊ ㄧˋ ㄘㄥˊ ㄌㄡˊ ㄘㄨㄥˊ ㄙㄢ ㄌㄧㄥˊ ㄙˋ ㄅㄢ ㄉㄠˋ ㄙㄢ ㄌㄧㄥˊ ㄙㄢ ˙ㄌㄜ','同じ階で、304から303に引っ越しました。'],
+ fang:['一共可以放三張桌子。','ㄧˊ ㄍㄨㄥˋ ㄎㄜˇ ㄧˇ ㄈㄤˋ ㄙㄢ ㄓㄤ ㄓㄨㄛ ˙ㄗ','机は全部で3つ置けます。'],
+ bian:['離車站走路只要一分鐘，很方便。','ㄌㄧˊ ㄔㄜ ㄓㄢˋ ㄗㄡˇ ㄌㄨˋ ㄓˇ ㄧㄠˋ ㄧˋ ㄈㄣ ㄓㄨㄥ ㄏㄣˇ ㄈㄤ ㄅㄧㄢˋ','駅から歩いて1分なので、とても便利です。'],
+ niao:['但我們總要往明亮的方向看，有星星、有月亮、有太陽。','ㄉㄢˋ ㄨㄛˇ ˙ㄇㄣ ㄗㄨㄥˇ ㄧㄠˋ ㄨㄤˇ ㄇㄧㄥˊ ㄌㄧㄤˋ ˙ㄉㄜ ㄈㄤ ㄒㄧㄤˋ ㄎㄢˋ ㄧㄡˇ ㄒㄧㄥ ㄒㄧㄥ ㄧㄡˇ ㄩㄝˋ ㄌㄧㄤˋ ㄧㄡˇ ㄊㄞˋ ㄧㄤˊ','明るいほうに目を向けよう。星も、月も、太陽もあるのだから。'],
+ feichang:['離車站走路只要一分鐘，非常方便。','ㄌㄧˊ ㄔㄜ ㄓㄢˋ ㄗㄡˇ ㄌㄨˋ ㄓˇ ㄧㄠˋ ㄧˋ ㄈㄣ ㄓㄨㄥ ㄈㄟ ㄔㄤˊ ㄈㄤ ㄅㄧㄢˋ','駅から歩いて1分なので、とても便利です。']
+};
+// 語（選択肢・タイル用）の注音
+const W={'不':'ㄅㄨˋ','沒':'ㄇㄟˊ','別':'ㄅㄧㄝˊ','掉':'ㄉㄧㄠˋ','完':'ㄨㄢˊ','到':'ㄉㄠˋ','離':'ㄌㄧˊ','從':'ㄘㄨㄥˊ',
+ '會':'ㄏㄨㄟˋ','了':'˙ㄌㄜ','可以':'ㄎㄜˇ ㄧˇ','花了':'ㄏㄨㄚ ˙ㄌㄜ','會花':'ㄏㄨㄟˋ ㄏㄨㄚ','要花':'ㄧㄠˋ ㄏㄨㄚ','張':'ㄓㄤ','個':'˙ㄍㄜ','台':'ㄊㄞˊ'};
+
+const STAGES=[
+ {id:'s1',ico:'1',name:'「不」と「沒」',desc:'習慣・事実・経験の否定',qs:[
+  {t:'fill',jp:'私はパクチーを食べません。（習慣）',pre:'我',post:'吃香菜。',a:'不',o:['不','沒','別'],full:'bu',ex:'習慣・意志の否定は「不＋動詞」。'},
+  {t:'fill',jp:'今日は出勤しませんでした。（事実）',pre:'今天我',post:'去上班。',a:'沒',o:['不','沒','別'],full:'mei',ex:'「〜しなかった」という事実の否定は「沒＋動詞」。「出勤する」は口語で「上班」。'},
+  {t:'fill',jp:'アメリカに行ったことがありません。（経験）',pre:'我',post:'去過美國。',a:'沒',o:['不','沒','別'],full:'guo',ex:'経験の否定は「沒＋動詞＋過」。「不〜過」とは言いません。'},
+  {t:'pick',jp:'「今日は出勤しませんでした」はどれ？',a:'mei',o:['mei','buqu'],ex:'「不去」は「行かない（つもり）」。もう終わった事実は「沒去」。'},
+  {t:'pick',jp:'「アメリカに行ったことがありません」はどれ？',a:'guo',o:['meiqu','guo','buguo'],ex:'「過」があると経験。「我沒去美國」は「行かなかった」。'}
+ ]},
+ {id:'s2',ico:'2',name:'今日の3つの型',desc:'把〜／離〜走路只要〜／光是〜就〜',qs:[
+  {t:'fill',jp:'レシートを捨ててしまいました。（より自然な形）',pre:'我把發票丟',post:'了。',a:'掉',o:['掉','完','到'],full:'ba',ex:'「丟了」でも正解。把構文は結果補語「掉」があると収まりがよくなります。'},
+  {t:'fill',jp:'家は駅から歩いて2分しかかかりません。',pre:'我家',post:'車站走路只要兩分鐘。',a:'離',o:['離','從','到'],full:'li',ex:'距離・へだたりは「離＋場所」。「我的家」も正しいですが、普通は「我家」。'},
+  {t:'fill',jp:'ラーメンのスープを飲むだけで太ります。（一般的な傾向）',pre:'光是喝拉麵的湯就',post:'胖。',a:'會',o:['會','了','可以'],full:'hui',ex:'一般的な傾向なので「會」が必要です。→ 就會胖'},
+  {t:'fill',jp:'ゴミを捨てるだけで6万円かかりました。（実際の出来事）',pre:'光是丟垃圾就',post:'六萬塊。',a:'花了',o:['花了','會花','要花'],full:'hua',ex:'実際に起きた出来事なので「花了」。ここは「會」は不要です。'},
+  {t:'fill',jp:'机は全部で3つ置けます。（量詞）',pre:'一共可以放三',post:'桌子。',a:'張',o:['張','個','台'],full:'fang',ex:'桌子の量詞は「張」。第21回の「這張椅子」と同じ型です。'}
+ ]},
+ {id:'s3',ico:'3',name:'日本語 → 中国語',desc:'カードを並べて文を作る',qs:[
+  {t:'order',full:'yin',tiles:['因為','公司','搬家了，','所以','最近','比較忙。'],ex:'「引っ越した」は完了した出来事なので「了」を入れると自然です。'},
+  {t:'order',full:'lou',tiles:['在','同一層樓，','從三零四','搬到','三零三','了。'],ex:'「在〜」で場所を示し、「樓」を付けると口語として安定します。'},
+  {t:'order',full:'fang',tiles:['一共','可以','放','三張','桌子。'],ex:'「置けます」は可能なので「可以」。「放得下」でも言えます。'},
+  {t:'order',full:'bian',tiles:['離','車站','走路','只要','一分鐘，','很方便。'],ex:'「離＋場所」＋「走路」＋「只要＋時間」のセットです。'},
+  {t:'order',full:'hua',tiles:['光是','丟垃圾','就','花了','六萬塊。'],ex:'「光是 A 就 B」＝ A だけで（もう）B。'}
+ ]},
+ {id:'s4',ico:'4',name:'発音チャレンジ',desc:'聞き取り＋声に出して読む',qs:[
+  {t:'listen',a:'feichang',o:['feichang','li','bian'],ex:'「非常方便」と「很方便」、「一分鐘」と「兩分鐘」の聞き分けです。'},
+  {t:'listen',a:'hui',o:['hua','hui'],ex:'「就會胖」と「就花了」。「光是〜就〜」の後ろに注目。'},
+  {t:'tone',jp:'「一分鐘」の「一」の声調は？',zh:'一分鐘',a:'ㄧˋ',o:['ㄧ','ㄧˊ','ㄧˋ'],say:'一分鐘',ex:'1声（分 ㄈㄣ）の前の「一」は ㄧˋ（4声）に変わります。'},
+  {t:'tone',jp:'「垃圾」（ゴミ）の台湾での読み方は？',zh:'垃圾',a:'ㄌㄜˋ ㄙㄜˋ',o:['ㄌㄚ ㄐㄧ','ㄌㄜˋ ㄙㄜˋ'],say:'垃圾',ex:'台湾では ㄌㄜˋ ㄙㄜˋ と読みます。'},
+  {t:'say',full:'niao',tip:'『小鳥憂憂』P11。「總要 ㄗㄨㄥˇ ㄧㄠˋ」は3声＋4声。'},
+  {t:'say',full:'feichang',tip:'「一分鐘」の「一」は ㄧˋ（4声）。'},
+  {t:'say',full:'hua',tip:'「垃圾 ㄌㄜˋ ㄙㄜˋ」は台湾の読み方。'}
+ ]}
+];
+
+/* ===== 共通 ===== */
+const $=s=>document.querySelector(s), app=$('#app');
+const isHan=c=>/[一-鿿]/.test(c);
+function R(zh,zy){ // ruby
+  const z=(zy||'').split(/\s+/).filter(Boolean);let k=0,h='';
+  for(const c of zh){h+=isHan(c)?`<ruby>${c}<rt>${z[k++]||''}</rt></ruby>`:c}
+  return h;
+}
+const RS=k=>R(S[k][0],S[k][1]);
+// タイル・選択肢の注音：文の注音から該当部分を切り出す
+function sliceZy(key,part,from){
+  const [zh,zy]=S[key],z=zy.split(/\s+/);const hans=[...zh].filter(isHan).join('');
+  const p=[...part].filter(isHan).join('');const i=hans.indexOf(p,from||0);
+  return {zy:z.slice(i,i+p.length).join(' '),next:i+p.length};
+}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+/* ===== 音声（台湾華語を優先） ===== */
+let voice=null,autoPlay=true;
+function loadVoice(){
+  if(!('speechSynthesis' in window))return;
+  const v=speechSynthesis.getVoices();
+  voice=v.find(x=>/zh[-_]TW/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null;
+}
+if('speechSynthesis' in window){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
+function speak(text,el,rate){
+  if(!('speechSynthesis' in window)||!text)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang='zh-TW';if(voice)u.voice=voice;u.rate=rate||0.8;
+  if(el){el.classList.add('playing');u.onend=u.onerror=()=>el.classList.remove('playing')}
+  speechSynthesis.speak(u);
+}
+let ac=null;
+function beep(ok){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const notes=ok?[660,880]:[220,180];
+    notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type=ok?'sine':'triangle';
+      g.gain.setValueAtTime(.12,ac.currentTime+i*.11);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.11+.18);
+      o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.11);o.stop(ac.currentTime+i*.11+.2)});
+  }catch(e){}
+}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-say]');if(el&&!el.matches('.opt:not([aria-disabled])'))speak(el.dataset.say,el)});
+
+/* ===== ヘッダー ===== */
+$('#toMain').onclick=()=>home();
+$('#tAuto').onclick=e=>{autoPlay=!autoPlay;e.currentTarget.classList.toggle('on',autoPlay);e.currentTarget.setAttribute('aria-pressed',autoPlay);if(!autoPlay&&'speechSynthesis' in window)speechSynthesis.cancel()};
+$('#tZy').onclick=e=>{const on=document.body.classList.toggle('nozy');e.currentTarget.classList.toggle('on',!on);e.currentTarget.setAttribute('aria-pressed',!on)};
+
+/* ===== メイン画面 ===== */
+let best=store('taka22_best')||{};
+const starStr=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
+function home(){
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  $('#ttl').textContent='第22回 宿題の復習ゲーム';
+  const total=STAGES.reduce((s,x)=>s+(best[x.id]||0),0);
+  app.innerHTML=`<div class="card"><b style="font-size:19px;color:var(--navy)">taka さん、宿題おつかれさまでした！</b>
+   <p class="lead">2026/10/07（第22回）の宿題をゲームで復習します。ステージを選んでください。中国語をタップすると発音が聞けます。</p>
+   <div style="font-weight:700;color:var(--navy)">あつめた星　<span style="color:var(--gold);font-size:20px">★</span> ${total} / ${STAGES.length*3}</div></div>
+   ${STAGES.map((s,i)=>`<button class="stage" data-i="${i}"><span class="ico">${s.ico}</span><span><b>${s.name}</b><small>${s.desc}・${s.qs.length}問</small></span><span class="st">${starStr(best[s.id]||0)}</span></button>`).join('')}
+   <p class="hint">※ 音が出ないときは、端末に中国語（繁体字）の音声が入っているか確認してください。注音はいつでも右上のボタンで切り替えられます。</p>`;
+  app.querySelectorAll('.stage').forEach(b=>b.onclick=()=>start(STAGES[b.dataset.i]));
+  window.scrollTo(0,0);
+}
+
+/* ===== ステージ進行 ===== */
+let st,list,idx,score,combo,maxCombo,miss,locked;
+function start(stage,only){st=stage;list=only||(stage.id==='s3'||stage.id==='s4'?stage.qs:shuffle(stage.qs));idx=0;score=0;combo=0;maxCombo=0;miss=[];$('#ttl').textContent=stage.name;show()}
+function hud(){return `<div class="hud"><span>${idx+1} / ${list.length}</span><div class="bar"><span style="width:${idx/list.length*100}%"></span></div><span class="combo">${combo>=2?'🔥 '+combo+' コンボ':''}</span></div>`}
+function show(){
+  locked=false;const q=list[idx];
+  ({fill:vFill,pick:vPick,order:vOrder,listen:vListen,tone:vTone,say:vSay})[q.t](q);
+  window.scrollTo(0,0);
+}
+function done(ok,q,ansHtml,sayText){
+  locked=true;
+  if(ok){score++;combo++;maxCombo=Math.max(maxCombo,combo)}else{combo=0;miss.push(q)}
+  beep(ok);
+  const msg=ok?(combo>=3?'⭕ 正解！ '+combo+' コンボ！':'⭕ 正解！'):'❌ おしい！';
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'ng'} pop"><strong>${msg}</strong>${ansHtml}${q.ex?`<div class="ex">${q.ex}</div>`:''}</div>
+   <button class="btn" id="next">${idx+1<list.length?'次へ ▶':'結果を見る'}</button>`;
+  if(autoPlay&&sayText)setTimeout(()=>speak(sayText,$('#fb .full')),350);
+  $('#next').onclick=()=>{idx++;idx<list.length?show():result()};
+  $('#next').focus({preventScroll:true});$('#next').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+const fullHtml=k=>`<span class="full zh" data-say="${S[k][0]}">${RS(k)}</span><div class="ex" style="color:var(--grey)">${S[k][2]}</div><button class="spk" data-say="${S[k][0]}">🔊 もう一度聞く</button>`;
+function lockOpts(a){app.querySelectorAll('.opt').forEach(x=>{x.setAttribute('aria-disabled','true');if(x.dataset.v===a)x.classList.add('right')})}
+
+function vFill(q){
+  app.innerHTML=`<div class="card">${hud()}<span class="tag">穴うめ</span><div class="jp">${q.jp}</div>
+   <div class="stem zh">${R(q.pre,sliceZy(q.full,q.pre).zy)}<span class="gap">&nbsp;</span>${R(q.post,S[q.full][1].split(/\s+/).slice(-[...q.post].filter(isHan).length).join(' '))}</div>
+   <div class="opts two">${shuffle(q.o).map(o=>`<button class="opt zh" data-v="${o}" data-say="${o}">${R(o,W[o])}</button>`).join('')}</div><div id="fb"></div></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;const ok=b.dataset.v===q.a;if(!ok)b.classList.add('wrong');lockOpts(q.a);done(ok,q,fullHtml(q.full),S[q.full][0])});
+}
+function vPick(q){
+  app.innerHTML=`<div class="card">${hud()}<span class="tag">えらぶ</span><div class="jp">${q.jp}</div>
+   <div class="opts">${shuffle(q.o).map(o=>`<button class="opt small zh" data-v="${o}" data-say="${S[o][0]}">${RS(o)}</button>`).join('')}</div>
+   <p class="hint">※ 答えたあと、選択肢をタップすると聞き比べができます。</p><div id="fb"></div></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;const ok=b.dataset.v===q.a;if(!ok)b.classList.add('wrong');lockOpts(q.a);done(ok,q,fullHtml(q.a),S[q.a][0])});
+}
+function vOrder(q){
+  let pos=0;const tiles=q.tiles.map((t,i)=>{const r=sliceZy(q.full,t,pos);pos=r.next;return {i,t,zy:r.zy}});
+  let sh=shuffle(tiles);if(sh.every((x,i)=>x.i===i))sh=sh.reverse();
+  let picked=[];
+  app.innerHTML=`<div class="card">${hud()}<span class="tag">ならべかえ</span><div class="jp">${S[q.full][2]}</div>
+   <div class="line zh" id="line" aria-label="あなたの答え"></div>
+   <div class="pool zh" id="pool">${sh.map(x=>`<button class="tile" data-i="${x.i}">${R(x.t,x.zy)}</button>`).join('')}</div>
+   <p class="hint">カードをタップして順番に並べます。並べたカードをタップすると戻せます。</p>
+   <button class="btn coral" id="chk" disabled>答え合わせ</button><div id="fb"></div></div>`;
+  const line=$('#line'),pool=$('#pool'),chk=$('#chk');
+  function draw(){line.innerHTML=picked.map(i=>`<button class="tile" data-i="${i}">${R(tiles[i].t,tiles[i].zy)}</button>`).join('');
+    pool.querySelectorAll('.tile').forEach(b=>b.classList.toggle('used',picked.includes(+b.dataset.i)));chk.disabled=picked.length!==tiles.length}
+  pool.onclick=e=>{const b=e.target.closest('.tile');if(!b||locked)return;picked.push(+b.dataset.i);draw()};
+  line.onclick=e=>{const b=e.target.closest('.tile');if(!b||locked)return;picked=picked.filter(i=>i!==+b.dataset.i);draw()};
+  chk.onclick=()=>{if(locked)return;const ok=picked.map(i=>tiles[i].t).join('')===q.tiles.join('');chk.remove();pool.remove();
+    line.style.borderColor=ok?'var(--ok)':'var(--ng)';done(ok,q,fullHtml(q.full),S[q.full][0])};
+}
+function vListen(q){
+  const say=S[q.a][0];
+  app.innerHTML=`<div class="card">${hud()}<span class="tag">聞き取り</span><div class="jp">音声を聞いて、同じ文を選んでください。</div>
+   <button class="listen" id="play" aria-label="音声を聞く">🔊</button><p class="hint" style="text-align:center">何回でも聞けます</p>
+   <div class="opts">${shuffle(q.o).map(o=>`<button class="opt small zh" data-v="${o}" data-say="${S[o][0]}">${RS(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  $('#play').onclick=()=>speak(say,$('#play'));
+  setTimeout(()=>{if(!locked)speak(say,$('#play'))},400);
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;const ok=b.dataset.v===q.a;if(!ok)b.classList.add('wrong');lockOpts(q.a);done(ok,q,fullHtml(q.a),say)});
+}
+function vTone(q){
+  app.innerHTML=`<div class="card">${hud()}<span class="tag">発音</span><div class="jp">${q.jp}</div>
+   <div class="stem zh" style="text-align:center">${q.zh}</div>
+   <div class="opts two">${shuffle(q.o).map(o=>`<button class="opt zh" data-v="${o}" style="color:var(--coral)">${o}</button>`).join('')}</div><div id="fb"></div></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;const ok=b.dataset.v===q.a;if(!ok)b.classList.add('wrong');lockOpts(q.a);
+    done(ok,q,`<span class="full zh" data-say="${q.say}">${q.zh}　<span style="color:var(--coral);font-size:.8em">${q.a}</span></span><button class="spk" data-say="${q.say}">🔊 もう一度聞く</button>`,q.say)});
+}
+function vSay(q){
+  const say=S[q.full][0];
+  app.innerHTML=`<div class="card">${hud()}<span class="tag">声に出して読む</span><div class="jp">① お手本を聞く → ② 声に出して読む → ③ 自分で判定</div>
+   <span class="full zh" data-say="${say}">${RS(q.full)}</span><div class="ex" style="color:var(--grey)">${S[q.full][2]}</div>
+   <div class="tip">💡 ${q.tip}</div>
+   <div style="display:flex;gap:10px"><button class="btn sub" id="slow">🐢 ゆっくり</button><button class="btn sub" id="norm">🔊 ふつう</button></div>
+   <div style="display:flex;gap:10px"><button class="btn coral" id="ok">◎ 言えた！</button><button class="btn sub" id="ng">△ まだ練習する</button></div><div id="fb"></div></div>`;
+  $('#slow').onclick=()=>speak(say,$('.full'),0.6);$('#norm').onclick=()=>speak(say,$('.full'),0.9);
+  const fin=ok=>{if(locked)return;$('#ok').remove();$('#ng').remove();done(ok,{...q,ex:ok?'その調子です。録音したときの自分の声と比べてみましょう。':'ゆっくりモードで、区切りながらもう一度まねしてみましょう。'},'',null)};
+  $('#ok').onclick=()=>fin(true);$('#ng').onclick=()=>fin(false);
+  if(autoPlay)setTimeout(()=>{if(!locked)speak(say,$('.full'))},400);
+}
+
+/* ===== 結果 ===== */
+function result(){
+  const n=list.length,full=list===st.qs||list.length===st.qs.length;
+  const stars=score===n?3:score>=n*0.7?2:score>=n*0.4?1:0;
+  if(full&&stars>(best[st.id]||0)){best[st.id]=stars;store('taka22_best',best)}
+  const msg=score===n?'全問正解！素晴らしいです。':score>=n*0.7?'よくできました。あと少しです。':'間違えた問題をもう一度確認しましょう。';
+  app.innerHTML=`<div class="card result pop"><div class="stars">${starStr(stars)}</div><div class="num">${score}<small> / ${n}</small></div>
+   <p>${msg}${maxCombo>=3?`<br>最大 ${maxCombo} コンボ 🔥`:''}</p>
+   ${miss.length?`<div class="miss"><b>間違えた問題（タップで発音）</b><ol>${miss.map(q=>{const k=q.full||(S[q.a]?q.a:null);
+      return `<li>${k?`<span class="full zh" data-say="${S[k][0]}" style="font-size:19px">${RS(k)}</span><span class="ex">${S[k][2]}</span>`:`<span class="full zh" data-say="${q.say}" style="font-size:19px">${q.zh}　${q.a}</span>`}<div class="ex">${q.ex||q.tip||''}</div></li>`}).join('')}</ol></div>
+   <button class="btn coral" id="again">間違えた問題だけもう一度</button>`:''}
+   <button class="btn" id="retry">このステージをもう一度</button>
+   <button class="btn sub" id="home">◀ メインに戻る</button></div>`;
+  const m=[...miss];if(m.length)$('#again').onclick=()=>start(st,m);
+  $('#retry').onclick=()=>start(st);$('#home').onclick=home;
+  if(stars===3)beep(true);
+  window.scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>
