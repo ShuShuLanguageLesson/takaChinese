@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第23回 宿題の復習ゲーム｜taka さん</title>
+<meta name="claude:search" content="台湾中国語（注音つき）の宿題復習ゲーム。穴うめ、選択、並べかえ、聞き取り、声に出して読む練習を4ステージで行い、星を集める。Taiwan Mandarin homework review game with zhuyin and audio.">
+<style>
+:root{--navy:#2F3C7E;--coral:#F96167;--grey:#5F6580;--tint:#F2F4FB;--ok:#1E9E6A;--ng:#D64550;--gold:#F5B700}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tint);color:#222;font-family:"Hiragino Sans","Meiryo","Yu Gothic",sans-serif;line-height:1.6}
+.zh{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Heiti TC",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px}
+header h1{font-size:15px;margin:0;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.hb.on{background:#fff;color:var(--navy)}
+#toMain{background:var(--coral);border-color:var(--coral)}
+main{max-width:720px;margin:0 auto;padding:16px 14px 60px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(47,60,126,.08);margin-bottom:14px}
+.lead{color:var(--grey);font-size:14px;margin:4px 0 14px}
+.stage{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid transparent;background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;cursor:pointer;box-shadow:0 2px 10px rgba(47,60,126,.08);font:inherit;color:inherit}
+.stage:hover,.stage:focus-visible{border-color:var(--navy);outline:none}
+.stage .ico{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:700;flex:none}
+.stage:nth-of-type(even) .ico{background:var(--coral)}
+.stage b{display:block;font-size:17px;color:var(--navy)}
+.stage small{color:var(--grey)}
+.stage .st{margin-left:auto;font-size:20px;letter-spacing:2px;color:var(--gold);white-space:nowrap}
+.stage .st i{color:#D5D8E6;font-style:normal}
+.hud{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:700;color:var(--navy);font-size:14px}
+.bar{flex:1;height:10px;background:#DDE1F0;border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--coral);border-radius:999px;transition:width .3s}
+.combo{color:var(--coral);min-width:5.5em;text-align:right}
+.tag{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:2px 12px;margin-bottom:8px}
+.jp{font-size:17px;font-weight:700;margin:4px 0 10px}
+.stem{font-size:26px;font-weight:700;color:var(--navy);margin:6px 0 4px;line-height:2.3}
+.gap{display:inline-block;min-width:2.2em;border-bottom:3px solid var(--coral);margin:0 4px}
+ruby{ruby-position:over;margin:0 .06em}
+rt{font-size:.42em;color:var(--coral);font-weight:400;letter-spacing:0;font-family:"Microsoft JhengHei","PingFang TC",sans-serif}
+body.nozy rt{visibility:hidden}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opts.two{grid-template-columns:repeat(3,1fr)}
+.opt{border:2px solid #D5D8E6;background:#fff;border-radius:14px;padding:12px;font-size:21px;font-weight:700;color:var(--navy);cursor:pointer;line-height:2.1;font-family:inherit}
+.opt.small{font-size:18px}
+.opt:hover{border-color:var(--navy)}
+.opt.right{border-color:var(--ok);background:#E8F7F0}
+.opt.wrong{border-color:var(--ng);background:#FDECEE}
+.opt[aria-disabled=true]{cursor:pointer}
+.fb{border-radius:14px;padding:14px;margin-top:14px}
+.fb.ok{background:#E8F7F0}.fb.ng{background:#FDECEE}
+.fb strong{font-size:18px;display:block}
+.fb.ok strong{color:var(--ok)}.fb.ng strong{color:var(--ng)}
+.full{display:block;font-size:23px;font-weight:700;color:var(--navy);line-height:2.3;cursor:pointer;margin-top:4px}
+.full.playing,.opt.playing,.tile.playing{background:#FFF6D6}
+.ex{font-size:14px;color:#444;margin-top:6px}
+.spk{border:none;background:var(--navy);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;margin-top:6px}
+.btn{display:block;width:100%;border:none;background:var(--navy);color:#fff;border-radius:14px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;margin-top:14px;font-family:inherit}
+.btn.sub{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.coral{background:var(--coral)}
+.btn:disabled{opacity:.4;cursor:default}
+.line{min-height:74px;border:2px dashed #B9BFDA;border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#FAFBFF}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;min-height:64px}
+.tile{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:12px;padding:4px 12px;font-size:21px;font-weight:700;cursor:pointer;line-height:2.1;font-family:inherit}
+.tile.used{visibility:hidden}
+.hint{font-size:13px;color:var(--grey);margin-top:8px}
+.big{font-size:28px}
+.listen{width:96px;height:96px;border-radius:50%;border:none;background:var(--coral);color:#fff;font-size:38px;cursor:pointer;display:block;margin:10px auto;box-shadow:0 4px 14px rgba(249,97,103,.4)}
+.tip{background:#FFF6D6;border-radius:10px;padding:8px 12px;font-size:14px;margin-top:8px}
+.result{text-align:center}
+.stars{font-size:48px;color:var(--gold);letter-spacing:6px}.stars i{color:#D5D8E6;font-style:normal}
+.num{font-size:44px;font-weight:700;color:var(--navy)}.num small{font-size:20px;color:var(--grey)}
+.miss{text-align:left;margin-top:12px}.miss li{margin-bottom:10px}
+.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media (max-width:520px){.opts.two{grid-template-columns:1fr 1fr 1fr}.stem{font-size:22px}.full{font-size:20px}.opt{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.bar span{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <button class="hb" id="toMain">◀ メインに戻る</button>
+  <h1 id="ttl">第23回 宿題の復習ゲーム</h1>
+  <button class="hb on" id="tAuto" aria-pressed="true">🔊 自動</button>
+  <button class="hb on" id="tZy" aria-pressed="true">注音</button>
+</header>
+<main id="app"></main>
+
+<script>
+/* ===== データ：第23回（2026/11/11）宿題の復習 ===== */
+// 文 = [繁體字, 注音（漢字1文字ごとに空白区切り）, 日本語]
+const S={
+ dai:["我想帶老婆去台灣。", "ㄨㄛˇ ㄒㄧㄤˇ ㄉㄞˋ ㄌㄠˇ ㄆㄛˊ ㄑㄩˋ ㄊㄞˊ ㄨㄢ", "妻を台湾へ連れて行きたいです。"],
+ qudai:["我想去帶老婆到台灣。", "ㄨㄛˇ ㄒㄧㄤˇ ㄑㄩˋ ㄉㄞˋ ㄌㄠˇ ㄆㄛˊ ㄉㄠˋ ㄊㄞˊ ㄨㄢ", ""],
+ yi:["我一到家就睡覺了。", "ㄨㄛˇ ㄧˊ ㄉㄠˋ ㄐㄧㄚ ㄐㄧㄡˋ ㄕㄨㄟˋ ㄐㄧㄠˋ ˙ㄌㄜ", "家に着いたら、すぐ寝ました。"],
+ jiadao:["我家到就睡覺了。", "ㄨㄛˇ ㄐㄧㄚ ㄉㄠˋ ㄐㄧㄡˋ ㄕㄨㄟˋ ㄐㄧㄠˋ ˙ㄌㄜ", ""],
+ man:["充滿回憶的地方", "ㄔㄨㄥ ㄇㄢˇ ㄏㄨㄟˊ ㄧˋ ˙ㄉㄜ ㄉㄧˋ ㄈㄤ", "思い出がいっぱいの場所"],
+ you:["凌晨一點有地震。", "ㄌㄧㄥˊ ㄔㄣˊ ㄧˋ ㄉㄧㄢˇ ㄧㄡˇ ㄉㄧˋ ㄓㄣˋ", "夜中の1時に地震がありました。"],
+ fa:["凌晨一點發生了地震。", "ㄌㄧㄥˊ ㄔㄣˊ ㄧˋ ㄉㄧㄢˇ ㄈㄚ ㄕㄥ ˙ㄌㄜ ㄉㄧˋ ㄓㄣˋ", "夜中の1時に地震が起きました。"],
+ shi:["地震是什麼時候發生的？", "ㄉㄧˋ ㄓㄣˋ ㄕˋ ㄕㄣˊ ˙ㄇㄜ ㄕˊ ㄏㄡˋ ㄈㄚ ㄕㄥ ˙ㄉㄜ", "地震はいつ起きたんですか。"],
+ yao:["昨天的地震搖得很厲害。", "ㄗㄨㄛˊ ㄊㄧㄢ ˙ㄉㄜ ㄉㄧˋ ㄓㄣˋ ㄧㄠˊ ˙ㄉㄜ ㄏㄣˇ ㄌㄧˋ ㄏㄞˋ", "昨日の地震はすごく揺れました。"],
+ da:["昨天的地震搖得很大。", "ㄗㄨㄛˊ ㄊㄧㄢ ˙ㄉㄜ ㄉㄧˋ ㄓㄣˋ ㄧㄠˊ ˙ㄉㄜ ㄏㄣˇ ㄉㄚˋ", "昨日の地震は大きく揺れました。"],
+ sui:["雖然有點怕，但是沒關係。", "ㄙㄨㄟ ㄖㄢˊ ㄧㄡˇ ㄉㄧㄢˇ ㄆㄚˋ ㄉㄢˋ ㄕˋ ㄇㄟˊ ㄍㄨㄢ ˙ㄒㄧ", "少し怖かったけど、大丈夫でした。"],
+ hou:["地震的時候，我在家裡。", "ㄉㄧˋ ㄓㄣˋ ˙ㄉㄜ ㄕˊ ㄏㄡˋ ㄨㄛˇ ㄗㄞˋ ㄐㄧㄚ ㄌㄧˇ", "地震のとき、私は家にいました。"],
+ niao:["帶憂憂到達充滿愛的地方。", "ㄉㄞˋ ㄧㄡ ㄧㄡ ㄉㄠˋ ㄉㄚˊ ㄔㄨㄥ ㄇㄢˇ ㄞˋ ˙ㄉㄜ ㄉㄧˋ ㄈㄤ", "憂憂を連れて、愛でいっぱいの場所にたどり着きました。"]
+};
+// 語（選択肢・タイル用）の注音
+const W={"帶": "ㄉㄞˋ", "去": "ㄑㄩˋ", "到": "ㄉㄠˋ", "回憶": "ㄏㄨㄟˊ ㄧˋ", "記得": "ㄐㄧˋ ˙ㄉㄜ", "忘記": "ㄨㄤˋ ㄐㄧˋ", "就": "ㄐㄧㄡˋ", "才": "ㄘㄞˊ", "都": "ㄉㄡ", "凌晨": "ㄌㄧㄥˊ ㄔㄣˊ", "晚上": "ㄨㄢˇ ㄕㄤˋ", "中午": "ㄓㄨㄥ ㄨˇ", "的": "˙ㄉㄜ", "過": "ㄍㄨㄛˋ", "很": "ㄏㄣˇ", "得": "˙ㄉㄜ", "了": "˙ㄌㄜ", "但是": "ㄉㄢˋ ㄕˋ", "所以": "ㄙㄨㄛˇ ㄧˇ", "因為": "ㄧㄣ ㄨㄟˋ", "的時候": "˙ㄉㄜ ㄕˊ ㄏㄡˋ", "以前": "ㄧˇ ㄑㄧㄢˊ", "以後": "ㄧˇ ㄏㄡˋ"};
+
+const STAGES=[
+ {id:"s1",ico:"1",name:"3つの型",desc:"帶〜去〜／充滿〜的〜／一〜就〜",qs:[
+  {"t": "fill", "jp": "妻を台湾へ連れて行きたいです。", "pre": "我想", "post": "老婆去台灣。", "a": "帶", "o": ["帶", "去", "到"], "full": "dai", "ex": "「人を〜へ連れて行く」は「帶＋人＋去＋場所」。P12で習った「帶＋人＋到＋場所」で「我想帶老婆到台灣」も正解です。"},
+  {"t": "fill", "jp": "思い出がいっぱいの場所", "pre": "充滿", "post": "的地方", "a": "回憶", "o": ["回憶", "記得", "忘記"], "full": "man", "ex": "「回憶」は名詞の「思い出」。「記得」は動詞の「覚えている」です。"},
+  {"t": "fill", "jp": "家に着いたら、すぐ寝ました。", "pre": "我一到家", "post": "睡覺了。", "a": "就", "o": ["就", "才", "都"], "full": "yi", "ex": "「一 A 就 B」＝ A するとすぐ B。「一」と「就」はセットです。"},
+  {"t": "pick", "jp": "「妻を台湾へ連れて行きたいです」はどれ？", "a": "dai", "o": ["dai", "qudai"], "ex": "「去帶老婆」だと「妻を迎えに行く」に聞こえやすいです。"},
+  {"t": "pick", "jp": "「家に着いたら、すぐ寝ました」はどれ？", "a": "yi", "o": ["yi", "jiadao"], "ex": "「家に着く」は動詞が先で「到家」。日本語と順番が逆です。"}
+ ]},
+ {id:"s2",ico:"2",name:"地震の会話",desc:"凌晨・是〜的・得很〜・雖然〜但是〜",qs:[
+  {"t": "fill", "jp": "夜中の1時に地震がありました。（午前1時のいちばん自然な言い方）", "pre": "", "post": "一點有地震。", "a": "凌晨", "o": ["凌晨", "晚上", "中午"], "full": "you", "ex": "「夜中の1時」は「凌晨一點」。「時間＋有＋名詞」は普通の会話で使えます。"},
+  {"t": "fill", "jp": "地震はいつ起きたんですか。", "pre": "地震是什麼時候發生", "post": "？", "a": "的", "o": ["的", "過", "很"], "full": "shi", "ex": "もう起きたことの「いつ・どこで」を聞くときは「是〜的」。"},
+  {"t": "fill", "jp": "昨日の地震はすごく揺れました。", "pre": "昨天的地震搖", "post": "很厲害。", "a": "得", "o": ["得", "的", "了"], "full": "yao", "ex": "「動詞＋得＋程度」。揺れの強さは「厲害」がぴったりです。"},
+  {"t": "fill", "jp": "少し怖かったけど、大丈夫でした。", "pre": "雖然有點怕，", "post": "沒關係。", "a": "但是", "o": ["但是", "所以", "因為"], "full": "sui", "ex": "「雖然〜，但是〜」＝ 〜だけど、…。文章なら「害怕」も使えます。"},
+  {"t": "fill", "jp": "地震のとき、私は家にいました。", "pre": "地震", "post": "，我在家裡。", "a": "的時候", "o": ["的時候", "以前", "以後"], "full": "hou", "ex": "「〜的時候」＝ 〜のとき。「家裡面」も正しいですが、普通は「家裡」で十分です。"}
+ ]},
+ {id:"s3",ico:"3",name:"日本語 → 中国語",desc:"カードを並べて文を作る",qs:[
+  {"t": "order", "full": "dai", "tiles": ["我想", "帶", "老婆", "去", "台灣。"], "ex": "「帶＋人＋去＋場所」。「去」は場所の前に置きます。"},
+  {"t": "order", "full": "yi", "tiles": ["我", "一", "到家", "就", "睡覺了。"], "ex": "「一 A 就 B」。「到家」は「動詞＋目的語」の順番です。"},
+  {"t": "order", "full": "fa", "tiles": ["凌晨", "一點", "發生了", "地震。"], "ex": "時間を先に言います。「發生了」は「起きた」。会話でも文章でも使えます。"},
+  {"t": "order", "full": "yao", "tiles": ["昨天的", "地震", "搖", "得", "很", "厲害。"], "ex": "「動詞＋得＋很〜」の順番です。"},
+  {"t": "order", "full": "sui", "tiles": ["雖然", "有點", "怕，", "但是", "沒關係。"], "ex": "「有點＋気持ち」で「ちょっと〜」。"},
+  {"t": "order", "full": "shi", "tiles": ["地震", "是", "什麼時候", "發生", "的？"], "ex": "「是」と「的」で、聞きたいことをはさみます。"}
+ ]},
+ {id:"s4",ico:"4",name:"発音チャレンジ",desc:"聞き取り＋声に出して読む",qs:[
+  {"t": "listen", "a": "fa", "o": ["fa", "you"], "ex": "「發生了地震」と「有地震」の聞き分けです。"},
+  {"t": "listen", "a": "yao", "o": ["yao", "da"], "ex": "最後の「很厲害」と「很大」に注目。"},
+  {"t": "tone", "jp": "「一到家」の「一」の声調は？", "zh": "一到家", "a": "ㄧˊ", "o": ["ㄧ", "ㄧˊ", "ㄧˋ"], "say": "一到家", "ex": "4声（到 ㄉㄠˋ）の前の「一」は ㄧˊ（2声）に変わります。"},
+  {"t": "tone", "jp": "「一點」（1時）の「一」の声調は？", "zh": "一點", "a": "ㄧˋ", "o": ["ㄧ", "ㄧˊ", "ㄧˋ"], "say": "一點", "ex": "3声（點 ㄉㄧㄢˇ）の前の「一」は ㄧˋ（4声）に変わります。"},
+  {"t": "say", "full": "niao", "tip": "『小鳥憂憂』P12。「充滿 ㄔㄨㄥ ㄇㄢˇ」は1声＋3声。"},
+  {"t": "say", "full": "yi", "tip": "「一到家」の「一」は ㄧˊ（2声）。"},
+  {"t": "say", "full": "sui", "tip": "「但是沒關係」は止まらずに一息で。"}
+ ]}
+];
+
+/* ===== 共通 ===== */
+const $=s=>document.querySelector(s), app=$('#app');
+const isHan=c=>/[一-鿿]/.test(c);
+function R(zh,zy){ // ruby
+  const z=(zy||'').split(/\s+/).filter(Boolean);let k=0,h='';
+  for(const c of zh){h+=isHan(c)?`<ruby>${c}<rt>${z[k++]||''}</rt></ruby>`:c}
+  return h;
+}
+const RS=k=>R(S[k][0],S[k][1]);
+// タイル・選択肢の注音：文の注音から該当部分を切り出す
+function sliceZy(key,part,from){
+  const [zh,zy]=S[key],z=zy.split(/\s+/);const hans=[...zh].filter(isHan).join('');
+  const p=[...part].filter(isHan).join('');const i=hans.indexOf(p,from||0);
+  return {zy:z.slice(i,i+p.length).join(' '),next:i+p.length};
+}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+/* ===== 音声（台湾華語を優先） ===== */
+let voice=null,autoPlay=true;
+function loadVoice(){
+  if(!('speechSynthesis' in window))return;
+  const v=speechSynthesis.getVoices();
+  voice=v.find(x=>/zh[-_]TW/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null;
+}
+if('speechSynthesis' in window){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
+function speak(text,el,rate){
+  if(!('speechSynthesis' in window)||!text)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang='zh-TW';if(voice)u.voice=voice;u.rate=rate||0.8;
+  if(el){el.classList.add('playing');u.onend=u.onerror=()=>el.classList.remove('playing')}
+  speechSynthesis.speak(u);
+}
+let ac=null;
+function beep(ok){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const notes=ok?[660,880]:[220,180];
+    notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type=ok?'sine':'triangle';
+      g.gain.setValueAtTime(.12,ac.currentTime+i*.11);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.11+.18);
+      o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.11);o.stop(ac.currentTime+i*.11+.2)});
+  }catch(e){}
+}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-say]');if(el&&!el.matches('.opt:not([aria-disabled])'))speak(el.dataset.say,el)});
+
+/* ===== ヘッダー ===== */
+$('#toMain').onclick=()=>home();
+$('#tAuto').onclick=e=>{autoPlay=!autoPlay;e.currentTarget.classList.toggle('on',autoPlay);e.currentTarget.setAttribute('aria-pressed',autoPlay);if(!autoPlay&&'speechSynthesis' in window)speechSynthesis.cancel()};
+$('#tZy').onclick=e=>{const on=document.body.classList.toggle('nozy');e.currentTarget.classList.toggle('on',!on);e.currentTarget.setAttribute('aria-pressed',!on)};
+
+/* ===== メイン画面 ===== */
+let best=store('taka23_best')||{};
+const starStr=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
+function home(){
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  $('#ttl').textContent='第23回 宿題の復習ゲーム';
+  const total=STAGES.reduce((s,x)=>s+(best[x.id]||0),0);
+  app.innerHTML=`<div class="card"><b style="font-size:19px;color:var(--navy)">taka さん、宿題おつかれさまでした！</b>
+   <p class="lead">2026/11/11（第23回）の宿題をゲームで復習します。ステージを選んでください。中国語をタップすると発音が聞けます。</p>
+   <div style="font-weight:700;color:var(--navy)">あつめた星　<span style="color:var(--gold);font-size:20px">★</span> ${total} / ${STAGES.length*3}</div></div>
+   ${STAGES.map((s,i)=>`<button class="stage" data-i="${i}"><span class="ico">${s.ico}</span><span><b>${s.name}</b><small>${s.desc}・${s.qs.length}問</small></span><span class="st">${starStr(best[s.id]||0)}</span></button>`).join('')}
+   <p class="hint">※ 音が出ないときは、端末に中国語（繁体字）の音声が入っているか確認してください。注音はいつでも右上のボタンで切り替えられます。</p>`;
+  app.querySelectorAll('.stage').forEach(b=>b.onclick=()=>start(STAGES[b.dataset.i]));
+  window.scrollTo(0,0);
+}
+
+/* ===== ステージ進行 ===== */
+let st,list,idx,score,combo,maxCombo,miss,locked;
+function start(stage,only){st=stage;list=only||(stage.id==='s3'||stage.id==='s4'?stage.qs:shuffle(stage.qs));idx=0;score=0;combo=0;maxCombo=0;miss=[];$('#ttl').textContent=stage.name;show()}
+function hud(){return `<div class="hud"><span>${idx+1} / ${list.length}</span><div class="bar"><span style="width:${idx/list.length*100}%"></span></div><span class="combo">${combo>=2?'🔥 '+combo+' コンボ':''}</span></div>`}
+function show(){
+  locked=false;const q=list[idx];
+  ({fill:vFill,pick:vPick,order:vOrder,listen:vListen,tone:vTone,say:vSay})[q.t](q);
+  window.scrollTo(0,0);
+}
+function done(ok,q,ansHtml,sayText){
+  locked=true;
+  if(ok){score++;combo++;maxCombo=Math.max(maxCombo,combo)}else{combo=0;miss.push(q)}
+  beep(ok);
+  const msg=ok?(combo>=3?'⭕ 正解！ '+combo+' コンボ！':'⭕ 正解！'):'❌ おしい！';
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'ng'} pop"><strong>${msg}</strong>${ansHtml}${q.ex?`<div class="ex">${q.ex}</div>`:''}</div>
+   <button class="btn" id="next">${idx+1<list.length?'次へ ▶':'結果を見る'}</button>`;
+  if(autoPlay&&sayText)setTimeout(()=>speak(sayText,$('#fb .full')),350);
+  $('#next').onclick=()=>{idx++;idx<list.length?show():result()};
+  $('#next').focus({preventScroll:true});$('#next').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+const fullHtml=k=>`<span class="full zh" data-say="${S[k][0]}">${RS(k)}</span><div class="ex" style="color:var(--grey)">${S[k][2]}</div><button class="spk" data-say="${S[k][0]}">🔊 もう一度聞く</button>`;
+function lockOpts(a){app.querySelectorAll('.opt').forEach(x=>{x.setAttribute('aria-disabled','true');if(x.dataset.v===a)x.classList.add('right')})}
+
+function vFill(q){
+  app.innerHTML=`<div class="card">${hud()}<span class="tag">穴うめ</span><div class="jp">${q.jp}</div>
+   <div class="stem zh">${R(q.pre,sliceZy(q.full,q.pre).zy)}<span class="gap">&nbsp;</span>${R(q.post,S[q.full][1].split(/\s+/).slice(-[...q.post].filter(isHan).length).join(' '))}</div>
+   <div class="opts two">${shuffle(q.o).map(o=>`<button class="opt zh" data-v="${o}" data-say="${o}">${R(o,W[o])}</button>`).join('')}</div><div id="fb"></div></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;const ok=b.dataset.v===q.a;if(!ok)b.classList.add('wrong');lockOpts(q.a);done(ok,q,fullHtml(q.full),S[q.full][0])});
+}
+function vPick(q){
+  app.innerHTML=`<div class="card">${hud()}<span class="tag">えらぶ</span><div class="jp">${q.jp}</div>
+   <div class="opts">${shuffle(q.o).map(o=>`<button class="opt small zh" data-v="${o}" data-say="${S[o][0]}">${RS(o)}</button>`).join('')}</div>
+   <p class="hint">※ 答えたあと、選択肢をタップすると聞き比べができます。</p><div id="fb"></div></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;const ok=b.dataset.v===q.a;if(!ok)b.classList.add('wrong');lockOpts(q.a);done(ok,q,fullHtml(q.a),S[q.a][0])});
+}
+function vOrder(q){
+  let pos=0;const tiles=q.tiles.map((t,i)=>{const r=sliceZy(q.full,t,pos);pos=r.next;return {i,t,zy:r.zy}});
+  let sh=shuffle(tiles);if(sh.every((x,i)=>x.i===i))sh=sh.reverse();
+  let picked=[];
+  app.innerHTML=`<div class="card">${hud()}<span class="tag">ならべかえ</span><div class="jp">${S[q.full][2]}</div>
+   <div class="line zh" id="line" aria-label="あなたの答え"></div>
+   <div class="pool zh" id="pool">${sh.map(x=>`<button class="tile" data-i="${x.i}">${R(x.t,x.zy)}</button>`).join('')}</div>
+   <p class="hint">カードをタップして順番に並べます。並べたカードをタップすると戻せます。</p>
+   <button class="btn coral" id="chk" disabled>答え合わせ</button><div id="fb"></div></div>`;
+  const line=$('#line'),pool=$('#pool'),chk=$('#chk');
+  function draw(){line.innerHTML=picked.map(i=>`<button class="tile" data-i="${i}">${R(tiles[i].t,tiles[i].zy)}</button>`).join('');
+    pool.querySelectorAll('.tile').forEach(b=>b.classList.toggle('used',picked.includes(+b.dataset.i)));chk.disabled=picked.length!==tiles.length}
+  pool.onclick=e=>{const b=e.target.closest('.tile');if(!b||locked)return;picked.push(+b.dataset.i);draw()};
+  line.onclick=e=>{const b=e.target.closest('.tile');if(!b||locked)return;picked=picked.filter(i=>i!==+b.dataset.i);draw()};
+  chk.onclick=()=>{if(locked)return;const ok=picked.map(i=>tiles[i].t).join('')===q.tiles.join('');chk.remove();pool.remove();
+    line.style.borderColor=ok?'var(--ok)':'var(--ng)';done(ok,q,fullHtml(q.full),S[q.full][0])};
+}
+function vListen(q){
+  const say=S[q.a][0];
+  app.innerHTML=`<div class="card">${hud()}<span class="tag">聞き取り</span><div class="jp">音声を聞いて、同じ文を選んでください。</div>
+   <button class="listen" id="play" aria-label="音声を聞く">🔊</button><p class="hint" style="text-align:center">何回でも聞けます</p>
+   <div class="opts">${shuffle(q.o).map(o=>`<button class="opt small zh" data-v="${o}" data-say="${S[o][0]}">${RS(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  $('#play').onclick=()=>speak(say,$('#play'));
+  setTimeout(()=>{if(!locked)speak(say,$('#play'))},400);
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;const ok=b.dataset.v===q.a;if(!ok)b.classList.add('wrong');lockOpts(q.a);done(ok,q,fullHtml(q.a),say)});
+}
+function vTone(q){
+  app.innerHTML=`<div class="card">${hud()}<span class="tag">発音</span><div class="jp">${q.jp}</div>
+   <div class="stem zh" style="text-align:center">${q.zh}</div>
+   <div class="opts two">${shuffle(q.o).map(o=>`<button class="opt zh" data-v="${o}" style="color:var(--coral)">${o}</button>`).join('')}</div><div id="fb"></div></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;const ok=b.dataset.v===q.a;if(!ok)b.classList.add('wrong');lockOpts(q.a);
+    done(ok,q,`<span class="full zh" data-say="${q.say}">${q.zh}　<span style="color:var(--coral);font-size:.8em">${q.a}</span></span><button class="spk" data-say="${q.say}">🔊 もう一度聞く</button>`,q.say)});
+}
+function vSay(q){
+  const say=S[q.full][0];
+  app.innerHTML=`<div class="card">${hud()}<span class="tag">声に出して読む</span><div class="jp">① お手本を聞く → ② 声に出して読む → ③ 自分で判定</div>
+   <span class="full zh" data-say="${say}">${RS(q.full)}</span><div class="ex" style="color:var(--grey)">${S[q.full][2]}</div>
+   <div class="tip">💡 ${q.tip}</div>
+   <div style="display:flex;gap:10px"><button class="btn sub" id="slow">🐢 ゆっくり</button><button class="btn sub" id="norm">🔊 ふつう</button></div>
+   <div style="display:flex;gap:10px"><button class="btn coral" id="ok">◎ 言えた！</button><button class="btn sub" id="ng">△ まだ練習する</button></div><div id="fb"></div></div>`;
+  $('#slow').onclick=()=>speak(say,$('.full'),0.6);$('#norm').onclick=()=>speak(say,$('.full'),0.9);
+  const fin=ok=>{if(locked)return;$('#ok').remove();$('#ng').remove();done(ok,{...q,ex:ok?'その調子です。録音したときの自分の声と比べてみましょう。':'ゆっくりモードで、区切りながらもう一度まねしてみましょう。'},'',null)};
+  $('#ok').onclick=()=>fin(true);$('#ng').onclick=()=>fin(false);
+  if(autoPlay)setTimeout(()=>{if(!locked)speak(say,$('.full'))},400);
+}
+
+/* ===== 結果 ===== */
+function result(){
+  const n=list.length,full=list===st.qs||list.length===st.qs.length;
+  const stars=score===n?3:score>=n*0.7?2:score>=n*0.4?1:0;
+  if(full&&stars>(best[st.id]||0)){best[st.id]=stars;store('taka23_best',best)}
+  const msg=score===n?'全問正解！素晴らしいです。':score>=n*0.7?'よくできました。あと少しです。':'間違えた問題をもう一度確認しましょう。';
+  app.innerHTML=`<div class="card result pop"><div class="stars">${starStr(stars)}</div><div class="num">${score}<small> / ${n}</small></div>
+   <p>${msg}${maxCombo>=3?`<br>最大 ${maxCombo} コンボ 🔥`:''}</p>
+   ${miss.length?`<div class="miss"><b>間違えた問題（タップで発音）</b><ol>${miss.map(q=>{const k=q.full||(S[q.a]?q.a:null);
+      return `<li>${k?`<span class="full zh" data-say="${S[k][0]}" style="font-size:19px">${RS(k)}</span><span class="ex">${S[k][2]}</span>`:`<span class="full zh" data-say="${q.say}" style="font-size:19px">${q.zh}　${q.a}</span>`}<div class="ex">${q.ex||q.tip||''}</div></li>`}).join('')}</ol></div>
+   <button class="btn coral" id="again">間違えた問題だけもう一度</button>`:''}
+   <button class="btn" id="retry">このステージをもう一度</button>
+   <button class="btn sub" id="home">◀ メインに戻る</button></div>`;
+  const m=[...miss];if(m.length)$('#again').onclick=()=>start(st,m);
+  $('#retry').onclick=()=>start(st);$('#home').onclick=home;
+  if(stars===3)beep(true);
+  window.scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>
